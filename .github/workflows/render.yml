@@ -1,0 +1,43 @@
+
+name: Blender Cloud Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene_spec:
+        description: "JSON scene specification"
+        required: true
+        default: '{"title":"Tes Render","description":"Simple Roblox scene","background_color":"#AFC4D5","character":{"name":"Teo","shirt_color":"#20263D","pants_color":"#151515","skin_color":"#C89E62","props":[{"type":"cube","name":"Meja","location":[-1,1,0.5],"scale":[1.5,0.5,0.8],"color":"#98704A"}]}}'
+      duration:
+        description: "Duration in seconds"
+        required: true
+        default: "3"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Render MP4
+        env:
+          SCENE_SPEC: ${{ inputs.scene_spec }}
+          DURATION: ${{ inputs.duration }}
+        run: |
+          mkdir -p output
+          blender -b -t 2 --python blender/scene.py
+          test -f output/roblox_render.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-render-output
+          path: output/roblox_render.mp4
+          if-no-files-found: error
