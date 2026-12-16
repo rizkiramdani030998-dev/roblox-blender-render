@@ -86,16 +86,29 @@ char_body.keyframe_insert(data_path="location", frame=24)
 
 # Render settings: vertical video
 scene.render.engine = "BLENDER_EEVEE"
+
 scene.render.resolution_x = 720
 scene.render.resolution_y = 1280
 scene.render.resolution_percentage = 100
+
 scene.render.fps = 24
+
+# Blender 5.0: set media type before FFMPEG
+scene.render.image_settings.media_type = "VIDEO"
 scene.render.image_settings.file_format = "FFMPEG"
+
+# MP4 settings
 scene.render.ffmpeg.format = "MPEG4"
+scene.render.ffmpeg.codec = "H264"
+scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
+scene.render.ffmpeg.ffmpeg_preset = "GOOD"
+
+# Output
 scene.render.filepath = "output/roblox_render.mp4"
 
 scene.world.color = (0.35, 0.35, 0.35)
-scene.render.image_settings.color_mode = "RGB"
 
 os.makedirs("output", exist_ok=True)
+
+# Render animation
 bpy.ops.render.render(animation=True)
