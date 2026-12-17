@@ -22,9 +22,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Blender and FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y blender ffmpeg libegl1 libgl1
 
       - name: Render MP4
         env:
